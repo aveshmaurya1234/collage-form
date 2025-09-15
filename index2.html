@@ -11,9 +11,9 @@
     <div class="main w-full h-[150vh] object-cover bg-[url(https://images.unsplash.com/photo-1757452608866-0b9c2f3e2d6b?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxmZWF0dXJlZC1waG90b3MtZmVlZHwxOXx8fGVufDB8fHx8fA%3D%3D)] ">
         <div class="bg-blue-50 w-[80%] h-[100%] flex justify-center ">
             <div class=" w-[55%] my-30">
-                <h3 class="text-2xl font-semibold">Register</h3>
+                <h3 class="text-2xl font-semibold">Register</h3>    
                 <p class="mb-4 text-gray-500">Lorem ipsum dolor sit amet elit. Sapiente sit aut eos consectetur adipisicing.</p>
-                <form action="#" method="post">
+                <form  action="#" method="GET" onSubmit="return loginForm()">
                     <div class="flex items-center gap-7 justify-center ">
                         <div class="flex flex-col">
                             <label class="mb-2 font-semibold" for="fname" >First Name</label>
@@ -33,11 +33,11 @@
                     <div class="flex items-center gap-7 justify-center">
                         <div class="flex flex-col">
                             <label class="mb-2 font-semibold" for="lname">Phone Number</label>
-                            <input type="text" class="w-65 bg-white mb-4 p-3" placeholder="+00 0000 000 0000" id="lname">
+                            <input type="text" class="w-65 bg-white mb-4 p-3" placeholder="+00 0000 000 0000" id="phone">
                         </div>
                         <div class="flex flex-col">
                             <label class="mb-2 font-semibold" for="lname">Website</label>
-                            <input type="text" class="w-65 bg-white mb-4 p-3" placeholder="e.g. https://google.com" id="lname">
+                            <input type="text" class="w-65 bg-white mb-4 p-3" placeholder="e.g. https://google.com" id="website">
                         </div>    
                     </div>
                     <div class="flex items-center gap-7 justify-center">                
@@ -55,12 +55,98 @@
                         <input class=" w-6 h-6  " type="checkbox" checked="checked">
                         <label class=""><span class="text-sm text-gray-500">Creating an account means you're okay with our <u>Terms and Conditions</u> and our <u>Privacy Policy</u>.</span></label>
                     </div>
-
-                    <input type="submit" value="Register"  class="bg-amber-600 font-semibold text-white rounded px-12 py-4">
+                    <input type="submit" value="Register"  class="bg-amber-500 font-semibold text-white rounded px-12 py-4">
                 </form>
             </div>
         </div>
     </div>
+
+    <script>
+        function loginForm(){
+            let fname = document.getElementById("fname")
+            let lname = document.getElementById("lname")
+            let email = document.getElementById("email")
+            let phone = document.getElementById("phone")
+            let website = document.getElementById("website")
+            let password = document.getElementById("password")
+            let repassword = document.getElementById("re-password")
+            
+            if(fname.value.trim() === "" ){
+				alert("Name can't be empty");
+                fname.focus();
+				return false;	
+			}
+			else if(!isNaN(fname.value))
+			{
+				alert("User name can't be a number...!!");
+				fname.focus();
+				return false;
+			}
+            else if(lname.value.trim() === "" ){
+				alert("LastName can't be empty");
+                lname.focus();
+				return false;	
+			}
+			else if(!isNaN(lname.value))
+			{
+				alert("User name can't be a number...!!");
+				lname.focus();
+				return false;
+			}
+            else if(email.value.trim()==="")
+			{
+				alert("Email can't be empty");
+				email.focus();
+				return false;	
+			}
+			else if(email.value.indexOf("@") == -1 || email.value.indexOf(".") == -1)
+			{
+				alert("Please enter a valid email address...!!");
+				email.focus();
+				return false;
+			}
+            else if(phone.value.trim()==="")
+			{
+				alert("phone number can't be empty");
+				phone.focus();
+				return false;	
+			}
+			else if (isNaN(phone.value) || phone.value.length !== 10) {
+				alert("Phone number must be exactly 10 digits and contain only numbers...!!");
+				phone.focus();
+				return false;
+			}      
+            else if(website.value.trim() === "" ){
+				alert("Website can't be empty");
+                website.focus();
+				return false;	
+			}   
+			else if(password.value.trim() === "")
+			{
+				alert("Passwrod can't be empty");
+				password.focus();
+				return false;
+			}   
+            else if(password.value.length < 6 || password.value.length > 8)
+			{
+				alert("Password length must be between 6 and 8 characters...!!");
+				password.focus();
+				return false;
+			}
+            else if(repassword.value.trim() ==="")
+			{
+				alert("Re-Passwrod can't be mached");
+				repassword.focus();
+				return false;
+			} 
+            else if(password.value !== repassword.value)
+			{
+				alert("Passwrod can't be mached");
+				repassword.focus();
+				return false;
+			} 
+        }
+    </script>
 
 </body>
 </html>
